@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Auction Monitoring - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card"><div><span class="eyebrow">Admin</span><h1>Auction monitoring</h1><p>Review live, pending, ended, draft, and cancelled auction states.</p></div></div>
+  <form class="glass-card filter-bar" method="get">
+    <select class="form-select" name="status">
+      <option value="">All statuses</option>
+      {% for s in ["draft","pending","scheduled","live","ended","cancelled"] %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-gradient">Filter</button>
+    <a class="btn btn-soft" href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+  </form>
+  <div class="glass-card p-4 mt-4 table-card">
+    {% for item in auctions %}
+      <div class="admin-row">
+        <div><strong>{{ item.title }}</strong><span>{{ item.seller.email }} - ₹{{ item.current_price }} - ends {{ item.ends_at.strftime('%d %b %H:%M') }}</span></div>
+        <code>{{ item.status }}</code>
+        <form method="post" action="{{ url_for('admin.update_auction_status', auction_id=item.id) }}" class="admin-inline compact-actions">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-soft" name="action" value="publish">Publish</button>
+          <button class="btn btn-soft" name="action" value="end">End</button>
+          <button class="btn btn-soft" name="action" value="cancel">Cancel</button>
+          <a class="btn btn-gradient" href="{{ url_for('auction.detail', auction_id=item.id) }}">Open</a>
+        </form>
+      </div>
+    {% else %}<p class="text-secondary mb-0">No auctions found.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}User Management - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card"><div><span class="eyebrow">Admin</span><h1>User management</h1><p>Manage roles, verification, account access, and direct notifications.</p></div></div>
+  <form class="glass-card filter-bar" method="get">
+    <input class="form-control" name="q" value="{{ q }}" placeholder="Search users">
+    <select class="form-select" name="role">
+      <option value="">All roles</option>
+      {% for r in ["buyer","seller","admin"] %}<option value="{{ r }}" {% if role==r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-gradient">Filter</button>
+  </form>
+  <div class="glass-card p-4 mt-4 table-card">
+    {% for user in users %}
+      <div class="admin-row">
+        <div><strong>{{ user.name }}</strong><span>{{ user.email }}</span></div>
+        <form method="post" action="{{ url_for('admin.update_user', user_id=user.id) }}" class="admin-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select class="form-select" name="role">{% for r in ["buyer","seller","admin"] %}<option value="{{ r }}" {% if user.role==r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+          <label class="check-pill"><input type="checkbox" name="email_verified" {% if user.email_verified %}checked{% endif %}> Verified</label>
+          <label class="check-pill"><input type="checkbox" name="is_active_account" {% if user.is_active_account %}checked{% endif %}> Active</label>
+          <button class="btn btn-soft">Save</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.notify_user', user_id=user.id) }}" class="notify-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input class="form-control" name="subject" placeholder="Subject">
+          <input class="form-control" name="message" placeholder="Message">
+          <button class="btn btn-gradient">Notify</button>
+        </form>
+      </div>
+    {% else %}<p class="text-secondary mb-0">No users found.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

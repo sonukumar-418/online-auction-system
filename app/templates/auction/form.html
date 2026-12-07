@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Auction - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="form-shell glass-card">
+    <span class="eyebrow">{{ mode }} auction</span>
+    <h1>{{ mode }} premium lot</h1>
+    <form method="post" enctype="multipart/form-data" class="form-premium row g-3">
+      {{ form.hidden_tag() }}
+      <div class="col-md-8"><label>{{ form.title.label }}</label>{{ form.title(class="form-control") }}</div>
+      <div class="col-md-4"><label>{{ form.category.label }}</label>{{ form.category(class="form-select") }}</div>
+      <div class="col-12"><label>{{ form.description.label }}</label>{{ form.description(class="form-control", rows="5") }}</div>
+      <div class="col-md-6"><label>{{ form.image_file.label }}</label>{{ form.image_file(class="form-control") }}</div>
+      <div class="col-md-6"><label>{{ form.image_url.label }}</label>{{ form.image_url(class="form-control", placeholder="Optional https://...") }}</div>
+      <div class="col-md-4"><label>{{ form.starting_price.label }}</label>{{ form.starting_price(class="form-control") }}</div>
+      <div class="col-md-4"><label>{{ form.reserve_price.label }}</label>{{ form.reserve_price(class="form-control") }}</div>
+      <div class="col-md-4"><label>{{ form.status.label }}</label>{{ form.status(class="form-select") }}</div>
+      <div class="col-md-6"><label>{{ form.starts_at.label }}</label>{{ form.starts_at(class="form-control", type="datetime-local") }}</div>
+      <div class="col-md-6"><label>{{ form.ends_at.label }}</label>{{ form.ends_at(class="form-control", type="datetime-local") }}</div>
+      {% if item is defined and item.image_filename %}
+        <div class="col-12">
+          <div class="upload-preview">
+            <img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="{{ item.title }}">
+            <span>Current uploaded product image</span>
+          </div>
+        </div>
+      {% endif %}
+      <div class="col-12">{{ form.submit(class="btn btn-gradient btn-lg") }}</div>
+    </form>
+  </div>
+</section>
+{% endblock %}

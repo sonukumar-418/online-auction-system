@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Buyer Dashboard - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card">
+    <div><span class="eyebrow">Buyer command center</span><h1>Hello, {{ current_user.name }}</h1><p>Track live lots, recent bids, and encrypted notifications from one polished workspace.</p></div>
+    <a href="{{ url_for('auction.list_auctions') }}" class="btn btn-gradient">Find auctions</a>
+  </div>
+  <div class="row g-4 mt-2">
+    <div class="col-lg-8">
+      <div class="section-heading slim"><h2>Live opportunities</h2></div>
+      <div class="row g-4">{% for item in watched %}{% include "partials/auction_card.html" %}{% endfor %}</div>
+    </div>
+    <div class="col-lg-4">
+      <div class="glass-card p-4 sticky-panel">
+        <h2 class="panel-title">Recent bids</h2>
+        {% for bid in my_bids %}
+        <div class="activity-item"><i class="bi bi-arrow-up-right-circle"></i><div><strong>${{ bid.amount }}</strong><span>{{ bid.auction.title }}</span></div></div>
+        {% else %}<p class="text-secondary mb-0">No bids yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

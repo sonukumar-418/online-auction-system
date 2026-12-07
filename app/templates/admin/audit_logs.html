@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card"><div><span class="eyebrow">Admin</span><h1>Audit logs</h1><p>Review integrity logs, suspicious activity, and email delivery history.</p></div></div>
+  <div class="glass-card p-4">
+    <h2 class="panel-title">Audit stream</h2>
+    {% for log in logs %}<div class="audit-row"><span>{{ log.action }} / {{ log.entity }} #{{ log.entity_id }}</span><code>{{ log.integrity_hash[:20] }}...</code><small>{{ log.created_at.strftime('%d %b %H:%M') }}</small></div>{% else %}<p class="text-secondary mb-0">No audit entries.</p>{% endfor %}
+  </div>
+  <div class="glass-card p-4 mt-4">
+    <h2 class="panel-title">Security events</h2>
+    {% for event in security_events %}<div class="audit-row"><span>{{ event.category }} - {{ event.message }}</span><code>{{ event.severity }}</code><small>{{ event.created_at.strftime('%d %b %H:%M') }}</small></div>{% else %}<p class="text-secondary mb-0">No security events.</p>{% endfor %}
+  </div>
+  <div class="glass-card p-4 mt-4">
+    <h2 class="panel-title">Email logs</h2>
+    {% for email in email_logs %}<div class="audit-row"><span>{{ email.recipient }}<br><small>{{ email.subject }}</small></span><code>{{ email.status }}</code><small>{{ email.error or email.created_at.strftime('%d %b %H:%M') }}</small></div>{% else %}<p class="text-secondary mb-0">No email logs.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

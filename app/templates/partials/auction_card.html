@@ -1,0 +1,27 @@
+<div class="col-md-6 col-xl-4">
+  <div class="auction-card glass-card h-100">
+    <img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) if item.image_filename else item.image_url }}" alt="{{ item.title }}">
+    <div class="p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="tag">{{ item.category or "Featured" }}</span>
+        <span class="mini-status">{{ item.status }}</span>
+      </div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description[:110] }}...</p>
+      <div class="d-flex justify-content-between align-items-end">
+        <div><small>Current bid</small><strong class="price">₹{{ item.current_price }}</strong></div>
+        <div class="countdown compact" data-end="{{ item.ends_at.isoformat() }}">--:--:--</div>
+      </div>
+      <a class="btn btn-gradient w-100 mt-4" href="{{ url_for('auction.detail', auction_id=item.id) }}">View lot</a>
+      {% if current_user.is_authenticated and (current_user.role == 'admin' or item.seller_id == current_user.id) %}
+      <div class="seller-actions">
+        <a class="btn btn-soft" href="{{ url_for('seller.edit_auction', auction_id=item.id) }}"><i class="bi bi-pencil"></i></a>
+        <form method="post" action="{{ url_for('seller.delete_auction', auction_id=item.id) }}" onsubmit="return confirm('Delete this auction?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-soft" type="submit"><i class="bi bi-trash"></i></button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

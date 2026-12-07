@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Auctions - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="section-heading">
+    <span class="eyebrow">Marketplace</span>
+    <h1>Live encrypted auctions</h1>
+  </div>
+  <form class="glass-card filter-bar" method="get">
+    <input class="form-control" name="q" value="{{ q }}" placeholder="Search premium lots">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      {% for c in ["Art","Electronics","Collectibles","Vehicles","Luxury"] %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-gradient"><i class="bi bi-search"></i> Search</button>
+  </form>
+  <div class="row g-4 mt-1">
+    {% for item in auctions %}{% include "partials/auction_card.html" %}{% else %}<p class="text-secondary">No matching auctions.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

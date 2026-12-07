@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Seller Dashboard - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card">
+    <div><span class="eyebrow">Seller studio</span><h1>Manage premium lots</h1><p>Launch, edit, and monitor auction performance with live bid intelligence.</p></div>
+    <a href="{{ url_for('seller.create_auction') }}" class="btn btn-gradient"><i class="bi bi-plus-lg"></i> Create auction</a>
+  </div>
+  <div class="row g-4 my-1">
+    <div class="col-md-4"><div class="stat-card glass-card"><span>Auctions</span><strong>{{ auctions|length }}</strong></div></div>
+    <div class="col-md-4"><div class="stat-card glass-card"><span>Total bids</span><strong>{{ total_bids }}</strong></div></div>
+    <div class="col-md-4"><div class="stat-card glass-card"><span>Reputation</span><strong>{{ current_user.reputation }}</strong></div></div>
+  </div>
+  <div class="row g-4">{% for item in auctions %}{% include "partials/auction_card.html" %}{% else %}<p class="text-secondary">Create your first auction to begin.</p>{% endfor %}</div>
+</section>
+{% endblock %}

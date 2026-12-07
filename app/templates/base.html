@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SecureBid{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="app-bg"></div>
+  <nav class="navbar navbar-expand-lg sticky-top glass-nav">
+    <div class="container">
+      <a class="navbar-brand brand-mark" href="{{ url_for('main.index') }}"><i class="bi bi-shield-lock-fill"></i> SecureBid</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('auction.list_auctions') }}">Auctions</a></li>
+          <li class="nav-item"><button class="btn icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-sun"></i></button></li>
+          {% if current_user.is_authenticated %}
+            {% if current_user.role == 'seller' %}<li class="nav-item"><a class="nav-link" href="{{ url_for('seller.dashboard') }}">Seller</a></li>{% endif %}
+            {% if current_user.role == 'admin' %}<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a></li>{% endif %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('buyer.dashboard') }}">Buyer</a></li>
+            <li class="nav-item"><a class="nav-link position-relative" href="{{ url_for('profile.profile') }}"><i class="bi bi-bell"></i>{% if unread_notifications %}<span class="pulse-dot"></span>{% endif %}</a></li>
+            <li class="nav-item"><a class="btn btn-soft" href="{{ url_for('auth.logout') }}">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+            <li class="nav-item"><a class="btn btn-gradient" href="{{ url_for('auth.register') }}">Get started</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <div class="toast-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="app-toast alert alert-{{ category }} shadow-lg">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

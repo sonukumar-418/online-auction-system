@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}SecureBid - Premium encrypted auctions{% endblock %}
+{% block content %}
+<section class="hero container">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+      <span class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> Encrypted realtime marketplace</span>
+      <h1>Bid, sell, and audit every high-value auction with confidence.</h1>
+      <p class="hero-copy">A premium auction command center with secure login, hashed bid integrity, AES-protected profile data, realtime bidding, and role-based dashboards.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{{ url_for('auction.list_auctions') }}" class="btn btn-gradient btn-lg">Explore auctions <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ url_for('seller.create_auction') if current_user.is_authenticated else url_for('auth.register') }}" class="btn btn-glass btn-lg">Launch auction</a>
+      </div>
+      <div class="metric-row">
+        <div><strong>256-bit</strong><span>AES-ready privacy</span></div>
+        <div><strong>Live</strong><span>Socket bidding</span></div>
+        <div><strong>SHA-256</strong><span>Audit hashes</span></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="hero-panel glass-card reveal">
+        <div class="panel-top">
+          <span>Live auction</span><span class="status-pill">Active</span>
+        </div>
+        <img class="hero-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=80" alt="Premium auction">
+        <div class="bid-strip">
+          <div><small>Current bid</small><strong>₹42,850</strong></div>
+          <div class="countdown" data-end="{{ (now + timedelta(hours=5)).isoformat() }}">12:34:56</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-pad">
+  <div class="section-heading">
+    <span class="eyebrow">Featured lots</span>
+    <h2>Premium auction cards built for action.</h2>
+  </div>
+  <div class="row g-4">
+    {% for item in featured %}
+      {% include "partials/auction_card.html" %}
+    {% else %}
+      {% for title in ["Signed digital collectible", "Luxury watch collection", "Fintech hardware kit"] %}
+      <div class="col-md-4">
+        <div class="auction-card glass-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Auction">
+          <div class="p-4">
+            <span class="tag">Demo</span>
+            <h3>{{ title }}</h3>
+            <p>Seed your first auctions from the seller dashboard.</p>
+            <a class="btn btn-soft w-100" href="{{ url_for('auth.register') }}">Create account</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

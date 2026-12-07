@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Verify Email - SecureBid{% endblock %}
+{% block content %}
+<section class="auth-wrap container">
+  <div class="auth-card glass-card">
+    <span class="eyebrow">Email verification</span>
+    <h1>Verify your email</h1>
+    <p class="text-secondary">A signed verification link has been generated for <strong>{{ email }}</strong>.</p>
+    {% if verify_url %}
+      <div class="dev-link-box">
+        <span>Development verification link</span>
+        <a href="{{ verify_url }}">{{ verify_url }}</a>
+      </div>
+    {% endif %}
+    <a class="btn btn-soft w-100 mt-4" href="{{ url_for('auth.login') }}">Back to login</a>
+  </div>
+</section>
+{% endblock %}

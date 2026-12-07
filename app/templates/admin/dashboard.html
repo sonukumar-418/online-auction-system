@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - SecureBid{% endblock %}
+{% block content %}
+<section class="container section-pad">
+  <div class="dash-hero glass-card">
+    <div><span class="eyebrow">Admin analytics</span><h1>System control center</h1><p>Monitor users, auctions, bid volume, email delivery, and immutable audit activity.</p></div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-soft" href="{{ url_for('admin.users') }}">Users</a>
+      <a class="btn btn-soft" href="{{ url_for('admin.auctions') }}">Auctions</a>
+      <a class="btn btn-gradient" href="{{ url_for('admin.audit_logs') }}">Audit logs</a>
+    </div>
+  </div>
+  <div class="row g-4">
+    {% for label, value in stats.items() %}
+    <div class="col-6 col-lg-3"><div class="stat-card glass-card"><span>{{ label|title }}</span><strong>{{ value }}</strong></div></div>
+    {% endfor %}
+  </div>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="glass-card p-4 h-100">
+        <h2 class="panel-title">User management</h2>
+        {% for user in users %}
+          <div class="audit-row"><span>{{ user.name }}<br><small>{{ user.email }}</small></span><code>{{ user.role }}</code><small>{{ "active" if user.is_active_account else "blocked" }}</small></div>
+        {% else %}<p class="text-secondary mb-0">No users yet.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="glass-card p-4 h-100">
+        <h2 class="panel-title">Auction monitoring</h2>
+        {% for item in auctions %}
+          <div class="audit-row"><span>{{ item.title }}<br><small>${{ item.current_price }}</small></span><code>{{ item.status }}</code><small>{{ item.ends_at.strftime('%d %b %H:%M') }}</small></div>
+        {% else %}<p class="text-secondary mb-0">No auctions yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="glass-card p-4 mt-4">
+    <h2 class="panel-title">Audit stream</h2>
+    {% for log in logs %}
+      <div class="audit-row"><span>{{ log.action }}</span><code>{{ log.integrity_hash[:18] }}...</code><small>{{ log.created_at.strftime('%d %b %H:%M') }}</small></div>
+    {% else %}<p class="text-secondary mb-0">No audit entries yet.</p>{% endfor %}
+  </div>
+  <div class="glass-card p-4 mt-4">
+    <h2 class="panel-title">Suspicious activity</h2>
+    {% for event in security_events %}
+      <div class="audit-row"><span><strong>{{ event.category }}</strong> - {{ event.message }}</span><code>{{ event.severity }}</code><small>{{ event.created_at.strftime('%d %b %H:%M') }}</small></div>
+    {% else %}<p class="text-secondary mb-0">No suspicious activity logged.</p>{% endfor %}
+  </div>
+  <div class="glass-card p-4 mt-4">
+    <h2 class="panel-title">Email notifications</h2>
+    {% for email in email_logs %}
+      <div class="audit-row"><span>{{ email.recipient }}<br><small>{{ email.subject }}</small></span><code>{{ email.status }}</code><small>{{ email.created_at.strftime('%d %b %H:%M') }}</small></div>
+    {% else %}<p class="text-secondary mb-0">No email notifications yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
